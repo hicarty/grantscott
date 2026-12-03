@@ -1,0 +1,448 @@
+//
+// Model portfolio (/model)
+// --------------------------------------------------------------------------
+// Styles for the section migrated from havel-model.vercel.app. Every class
+// is prefixed `mp-` so nothing leaks into, or is affected by, the older
+// viewbook template used by the rest of the site.
+//
+// Compiled by Laravel Mix (see webpack.mix.js) to public/css/model.css,
+// which is committed because the site is deployed without an asset build.
+// Edit this file, then run `npm run dev` (or `npm run prod`).
+//
+
+/* Compiled from resources/less/model.less. Do not edit directly. */
+
+
+// Variables
+// --------------------------------------------------------------------------
+
+// Colours (light theme only, matching the source site)
+@background: #ffffff;
+@foreground: #0a0a0a;
+@muted: #f2f2ef; // placeholder fill behind embeds still loading
+@muted-foreground: #737373; // secondary text, active and hovered links
+@border: #e5e5e5;
+
+// Typography
+@font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+@font-size-xs: 0.75rem; // 12px
+@font-size-sm: 0.875rem; // 14px
+@font-size-lg: 1.125rem; // 18px
+@font-size-2xl: 1.5rem; // 24px
+@line-height-relaxed: 1.625;
+
+// Layout
+@sidebar-width: 16rem;
+@content-max-width: 28rem; // about, contact and "coming soon" notices
+@embed-ratio: ~"4 / 5"; // portrait crop used for every Instagram post (escaped so Less keeps it as written)
+
+// Breakpoints (mobile first)
+@screen-sm: ~"(min-width: 640px)";
+@screen-lg: ~"(min-width: 1024px)"; // sidebar appears, mobile header hides
+
+
+// Mixins
+// --------------------------------------------------------------------------
+
+// Small uppercase label with wide letter spacing, used for the brand,
+// menu toggle and client placeholders.
+.uppercase-tracked(@tracking) {
+    text-transform: uppercase;
+    letter-spacing: @tracking;
+}
+
+// Visually hidden, but still read by screen readers.
+.sr-only() {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+// Vertical flex stack with a gap between children.
+.stack(@gap) {
+    display: flex;
+    flex-direction: column;
+    gap: @gap;
+}
+
+
+// Base
+// --------------------------------------------------------------------------
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+// Applied to <body> by resources/views/model/layout.blade.php
+.mp {
+    margin: 0;
+    min-height: 100svh;
+    background: @background;
+    color: @foreground;
+    font-family: @font-family;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    // Strip browser defaults; components set their own sizes and spacing
+    h1,
+    h2,
+    p,
+    ul {
+        margin: 0;
+        font-size: inherit;
+    }
+
+    ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+}
+
+.mp-muted {
+    color: @muted-foreground;
+}
+
+.mp-sr-only {
+    .sr-only();
+}
+
+
+// Brand
+// --------------------------------------------------------------------------
+// Name and role. The compact version sits in the mobile header; the
+// --large modifier is the stacked version in the desktop sidebar.
+
+.mp-brand {
+    .stack(0.25rem);
+
+    &__name {
+        font-size: @font-size-lg;
+        font-weight: 300;
+        .uppercase-tracked(0.2em);
+    }
+
+    &__role {
+        font-size: 10px;
+        color: @muted-foreground;
+        .uppercase-tracked(0.3em);
+    }
+
+    &--large {
+        gap: 1rem;
+
+        .mp-brand__name {
+            font-size: @font-size-2xl;
+            line-height: 1.25;
+        }
+
+        .mp-brand__role {
+            font-size: 11px;
+            letter-spacing: 0.35em;
+        }
+    }
+}
+
+
+// Navigation
+// --------------------------------------------------------------------------
+// Shared by the sidebar and the mobile menu. The current page is marked
+// with aria-current and shown muted, like a hovered link.
+
+.mp-nav {
+    .stack(0.25rem);
+    font-size: @font-size-sm;
+    line-height: @line-height-relaxed;
+
+    a:hover,
+    a[aria-current="page"] {
+        color: @muted-foreground;
+    }
+}
+
+
+// Mobile header
+// --------------------------------------------------------------------------
+// Sticky bar with the brand and a Menu toggle. The menu is shown and hidden
+// with the `hidden` attribute by the inline script in the layout.
+
+.mp-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid @border;
+    background: @background;
+
+    @media @screen-lg {
+        display: none;
+    }
+
+    &__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+    }
+
+    // Reset the <button> to look like plain text
+    &__toggle {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-size: @font-size-sm;
+        .uppercase-tracked(0.15em);
+        cursor: pointer;
+    }
+
+    &__menu {
+        padding: 0 1rem 1.5rem;
+    }
+}
+
+
+// Desktop sidebar
+// --------------------------------------------------------------------------
+// Fixed down the left edge from the lg breakpoint: brand, nav and tagline
+// at the top, copyright pinned to the bottom.
+
+.mp-sidebar {
+    display: none;
+
+    @media @screen-lg {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: @sidebar-width;
+        padding: 3rem 2rem;
+    }
+
+    &__top {
+        .stack(3.5rem);
+    }
+
+    &__tagline {
+        font-size: @font-size-xs;
+    }
+
+    &__copyright {
+        max-width: 13rem;
+        font-size: 11px;
+        line-height: @line-height-relaxed;
+    }
+}
+
+
+// Main content
+// --------------------------------------------------------------------------
+
+.mp-main {
+    padding: 1.25rem 1rem;
+
+    // Clear the fixed sidebar
+    @media @screen-lg {
+        margin-left: @sidebar-width;
+        padding: 3rem 0;
+    }
+}
+
+// "… is coming soon." shown for categories and clients with no posts yet
+.mp-notice {
+    max-width: @content-max-width;
+    font-size: @font-size-sm;
+    line-height: @line-height-relaxed;
+
+    @media @screen-lg {
+        padding-top: 0.25rem;
+    }
+}
+
+
+// Instagram embed
+// --------------------------------------------------------------------------
+// The whole tile links to the post on Instagram. The iframe is shifted up
+// and made taller than its box so Instagram's own header and footer are
+// cropped away, leaving just the photo. It ignores pointer events so clicks
+// reach the link.
+
+.mp-embed {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: @embed-ratio;
+    overflow: hidden;
+    background: @muted;
+
+    iframe {
+        position: absolute;
+        top: -55px; // hide the embed header
+        left: 0;
+        width: 100%;
+        height: calc(~"100% + 295px"); // push the embed footer out of view
+        border: 0;
+        pointer-events: none;
+    }
+
+    // Overlay that tints the photo on hover (the iframe can't be styled)
+    &__hover {
+        position: absolute;
+        inset: 0;
+    }
+
+    &:hover &__hover {
+        background: fade(@foreground, 5%);
+    }
+}
+
+
+// Post strip
+// --------------------------------------------------------------------------
+// Stacked full-width on mobile; on desktop a single row that scrolls
+// sideways, with each tile sized to the viewport height.
+
+.mp-strip {
+    .stack(2rem);
+
+    @media @screen-lg {
+        flex-direction: row;
+        gap: 1.5rem;
+        overflow-x: auto;
+        padding: 0 2rem 1rem 0;
+
+        // Height drives the width through the 4:5 aspect ratio
+        .mp-embed {
+            width: auto;
+            height: calc(~"100svh - 10rem");
+        }
+    }
+
+    &__item {
+        .stack(0.5rem);
+        flex-shrink: 0;
+    }
+}
+
+// Client name and category under each post
+.mp-caption {
+    font-size: @font-size-xs;
+    line-height: @line-height-relaxed;
+}
+
+
+// Clients
+// --------------------------------------------------------------------------
+// One section per category. Each client shows its first post, or a bordered
+// placeholder with its name when there are no posts yet.
+
+.mp-clients {
+    .stack(3rem);
+
+    @media @screen-lg {
+        padding-right: 2rem;
+    }
+
+    &__section {
+        .stack(1rem);
+
+        h2 {
+            font-size: @font-size-sm;
+            font-weight: 400;
+        }
+    }
+
+    // 2 columns, 3 from sm, then fixed-width tiles that wrap from lg
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+
+        @media @screen-sm {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @media @screen-lg {
+            display: flex;
+            flex-wrap: wrap;
+        }
+    }
+
+    &__item {
+        .stack(0.5rem);
+
+        @media @screen-lg {
+            width: 12rem;
+        }
+    }
+
+    &__placeholder {
+        display: flex;
+        align-items: flex-end;
+        aspect-ratio: @embed-ratio;
+        padding: 0.75rem;
+        border: 1px solid @border;
+        font-size: 10px;
+        color: @muted-foreground;
+        .uppercase-tracked(0.2em);
+
+        &:hover {
+            background: @muted;
+        }
+    }
+
+    &__name {
+        font-size: @font-size-sm;
+
+        &:hover {
+            color: @muted-foreground;
+        }
+    }
+}
+
+
+// About and contact
+// --------------------------------------------------------------------------
+
+.mp-article {
+    .stack(2rem);
+    max-width: @content-max-width;
+    font-size: @font-size-sm;
+    line-height: @line-height-relaxed;
+
+    // Contact has less to say, so tighter spacing
+    &--compact {
+        gap: 1.5rem;
+    }
+
+    h1,
+    h2 {
+        font-weight: 600;
+    }
+}
+
+// Inline text link with a subtle underline that darkens on hover
+.mp-link {
+    border-bottom: 1px solid @border;
+
+    &:hover {
+        border-bottom-color: @foreground;
+    }
+}
