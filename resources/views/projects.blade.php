@@ -95,5 +95,10 @@
                 <a href="/album/rhythmic-observations?p=1" class="vb_presentation_title" target="_self">Rhythmic Observations</a></h5>
           </div>
         </li>
+
+        <!-- MODELMANAGEMENT.COM PHOTOS -->
+        @foreach ($photos ?? [] as $photo)
+            @include('partials/_photo-item', ['photo' => $photo])
+        @endforeach
     </ul>
 @endsection
