@@ -1,0 +1,374 @@
+/*
+ * Model portfolio (/model), migrated from havel-model.vercel.app.
+ * Plain CSS so it needs no asset build. Breakpoints: 640px (sm), 1024px (lg).
+ */
+
+:root {
+    --mp-background: #ffffff;
+    --mp-foreground: #0a0a0a;
+    --mp-muted: #f2f2ef;
+    --mp-muted-foreground: #737373;
+    --mp-border: #e5e5e5;
+    --mp-sidebar-width: 16rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.mp {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--mp-background);
+    color: var(--mp-foreground);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.mp h1,
+.mp h2,
+.mp p,
+.mp ul {
+    margin: 0;
+    font-size: inherit;
+}
+
+.mp ul {
+    padding: 0;
+    list-style: none;
+}
+
+.mp a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.mp-muted {
+    color: var(--mp-muted-foreground);
+}
+
+.mp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Brand */
+
+.mp-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.mp-brand__name {
+    font-size: 1.125rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.mp-brand__role {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--mp-muted-foreground);
+}
+
+.mp-brand--large {
+    gap: 1rem;
+}
+
+.mp-brand--large .mp-brand__name {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.mp-brand--large .mp-brand__role {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+}
+
+/* Navigation */
+
+.mp-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.625;
+}
+
+.mp-nav a:hover,
+.mp-nav a[aria-current="page"] {
+    color: var(--mp-muted-foreground);
+}
+
+/* Mobile header */
+
+.mp-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--mp-border);
+    background: var(--mp-background);
+}
+
+.mp-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.mp-header__toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+}
+
+.mp-header__menu {
+    padding: 0 1rem 1.5rem;
+}
+
+/* Desktop sidebar */
+
+.mp-sidebar {
+    display: none;
+}
+
+.mp-sidebar__top {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+.mp-sidebar__tagline {
+    font-size: 0.75rem;
+}
+
+.mp-sidebar__copyright {
+    max-width: 13rem;
+    font-size: 11px;
+    line-height: 1.625;
+}
+
+/* Main content */
+
+.mp-main {
+    padding: 1.25rem 1rem;
+}
+
+.mp-notice {
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.625;
+}
+
+/* Instagram embed, cropped to hide the embed's header and footer */
+
+.mp-embed {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--mp-muted);
+}
+
+.mp-embed iframe {
+    position: absolute;
+    top: -55px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 295px);
+    border: 0;
+    pointer-events: none;
+}
+
+.mp-embed__hover {
+    position: absolute;
+    inset: 0;
+}
+
+.mp-embed:hover .mp-embed__hover {
+    background: rgba(10, 10, 10, 0.05);
+}
+
+/* Post strip: stacked on mobile, horizontal scroller on desktop */
+
+.mp-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.mp-strip__item {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mp-caption {
+    font-size: 0.75rem;
+    line-height: 1.625;
+}
+
+/* Clients */
+
+.mp-clients {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.mp-clients__section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mp-clients__section h2 {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.mp-clients__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.mp-clients__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mp-clients__placeholder {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 5;
+    padding: 0.75rem;
+    border: 1px solid var(--mp-border);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--mp-muted-foreground);
+}
+
+.mp-clients__placeholder:hover {
+    background: var(--mp-muted);
+}
+
+.mp-clients__name {
+    font-size: 0.875rem;
+}
+
+.mp-clients__name:hover {
+    color: var(--mp-muted-foreground);
+}
+
+/* About and contact */
+
+.mp-article {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.625;
+}
+
+.mp-article--compact {
+    gap: 1.5rem;
+}
+
+.mp-article h1,
+.mp-article h2 {
+    font-weight: 600;
+}
+
+.mp-link {
+    border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-link:hover {
+    border-bottom-color: var(--mp-foreground);
+}
+
+@media (min-width: 640px) {
+    .mp-clients__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .mp-header {
+        display: none;
+    }
+
+    .mp-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: var(--mp-sidebar-width);
+        padding: 3rem 2rem;
+    }
+
+    .mp-main {
+        margin-left: var(--mp-sidebar-width);
+        padding: 3rem 0;
+    }
+
+    .mp-notice {
+        padding-top: 0.25rem;
+    }
+
+    .mp-strip {
+        flex-direction: row;
+        gap: 1.5rem;
+        overflow-x: auto;
+        padding: 0 2rem 1rem 0;
+    }
+
+    .mp-strip .mp-embed {
+        width: auto;
+        height: calc(100svh - 10rem);
+    }
+
+    .mp-clients {
+        padding-right: 2rem;
+    }
+
+    .mp-clients__grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .mp-clients__item {
+        width: 12rem;
+    }
+}
